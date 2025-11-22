@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 public record StudentRequest(
         @NotBlank(message = "Student Name is a required field!")
         @Size(min = 2, max = 100, message = "Name must be between 2 and 100 characters long")
-        String name,
+        String fullName,
 
         @NotBlank(message = "Student E-mail is a required field!")
         @Email(message = "Not a valid E-mail was passed!")

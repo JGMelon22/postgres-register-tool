@@ -13,6 +13,7 @@ import java.util.List;
 public interface StudentMapper {
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(source = "fullName", target = "name")
     Student toEntity(StudentRequest student);
 
     StudentResponse toResponse(Student student);
@@ -20,5 +21,6 @@ public interface StudentMapper {
     List<StudentResponse> toResponse(Iterable<Student> students);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(source = "fullName", target = "name")
     void applyUpdate(StudentRequest studentRequest, @MappingTarget Student student);
 }

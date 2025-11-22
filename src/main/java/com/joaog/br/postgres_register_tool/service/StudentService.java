@@ -6,10 +6,10 @@ import com.joaog.br.postgres_register_tool.exception.StudentNotFoundException;
 import com.joaog.br.postgres_register_tool.mapper.StudentMapper;
 import com.joaog.br.postgres_register_tool.model.Student;
 import com.joaog.br.postgres_register_tool.repository.StudentRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 public class StudentService {
@@ -22,11 +22,10 @@ public class StudentService {
     }
 
     @Transactional(readOnly = true)
-    public List<StudentResponse> getAllStudents() {
-        Iterable<Student> students = studentRepository.findAll();
-        return studentMapper.toResponse(students);
+    public Page<StudentResponse> getAllStudents(Pageable pageable) {
+        Page<Student> students = studentRepository.findAll(pageable);
+        return students.map(studentMapper::toResponse);
     }
-
     @Transactional(readOnly = true)
     public StudentResponse getStudentById(int id) {
         Student student = studentRepository.findById(id)
